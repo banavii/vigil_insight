@@ -1,23 +1,59 @@
-// Import required libraries
+// ============================================
+// IMPORT REQUIRED PACKAGES
+// ============================================
+
 const express = require("express");
 const mongoose = require("mongoose");
 require("dotenv").config();
 
-// Import Routes
-const authRoutes = require("./routes/authRoutes");
 
-// Create Express App
+// ============================================
+// IMPORT ROUTES
+// ============================================
+
+const authRoutes = require("./routes/authRoutes");
+const sosRoutes = require("./routes/sosRoutes");
+
+
+// ============================================
+// CREATE EXPRESS APP
+// ============================================
+
 const app = express();
 
-// Middleware
-// Allows Express to read JSON data sent by the frontend
+
+// ============================================
+// MIDDLEWARE
+// ============================================
+
+// Allows Express to read JSON data
 app.use(express.json());
 
-// Register Routes
-// Any request starting with /api/auth will go to authRoutes.js
+
+// ============================================
+// REGISTER ROUTES
+// ============================================
+
+// Authentication routes
 app.use("/api/auth", authRoutes);
 
-// MongoDB Connection
+// SOS routes
+app.use("/api/sos", sosRoutes);
+
+
+// ============================================
+// HOME ROUTE
+// ============================================
+
+app.get("/", (req, res) => {
+    res.send("Welcome to Vigil Insight Backend");
+});
+
+
+// ============================================
+// MONGODB CONNECTION
+// ============================================
+
 mongoose
     .connect(process.env.MONGO_URI)
     .then(() => {
@@ -28,13 +64,12 @@ mongoose
         console.error(err);
     });
 
-// Home Route (For Testing)
-app.get("/", (req, res) => {
-    res.send("Welcome to Vigil Insight Backend");
-});
 
-// Start the Server
-const PORT = process.env.PORT || 5000;
+// ============================================
+// START SERVER
+// ============================================
+
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
